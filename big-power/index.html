@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Big Power Competições | Conceito visual</title>
+<style>
+    * {
+        box-sizing:border-box;
+    }
+
+    body {
+        margin:0;
+        background:#080b0d;
+        color:#fff;
+        font-family:Arial,Helvetica,sans-serif;
+    }
+
+    button,a {
+        font:inherit;
+    }
+
+    button {
+        cursor:pointer;
+    }
+
+    .hero {
+        min-height:100svh;
+        position:relative;
+        isolation:isolate;
+        display:flex;
+        flex-direction:column;
+        overflow:hidden;
+        background:#080b0d;
+    }
+
+    .photo {
+        position:absolute;
+        z-index:-2;
+        inset:0 0 0 33%;
+        background:url('assets/carro.jpg') 75% center/cover no-repeat;
+    }
+
+    .hero:before {
+        content:'';
+        position:absolute;
+        inset:0;
+        z-index:-1;
+        background:linear-gradient(90deg,#050708 0%,#080b0d 24%,rgba(8,11,13,1) 33%,rgba(8,11,13,.82) 39%,rgba(8,11,13,.42) 49%,transparent 68%),linear-gradient(0deg,#080b0d 0%,transparent 25%,transparent 75%,rgba(0,0,0,.7) 100%);
+    }
+
+    header {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:24px;
+        padding:20px 4%;
+    }
+
+    .logo {
+        width:clamp(190px,24vw,390px);
+        mix-blend-mode:normal;
+    }
+
+    nav {
+        display:flex;
+        gap:clamp(12px,2.2vw,35px);
+        align-items:center;
+    }
+
+    nav button {
+        background:none;
+        border:0;
+        color:white;
+        font-weight:700;
+        font-size:clamp(12px,1.05vw,17px);
+        padding:14px 0;
+        white-space:nowrap;
+    }
+
+    nav button:first-child {
+        border-bottom:2px solid #ffc400;
+    }
+
+    .contact {
+        border:1px solid #ffc400;
+        border-radius:40px;
+        background:transparent;
+        color:white;
+        padding:12px 22px;
+        font-weight:bold;
+        white-space:nowrap;
+    }
+
+    .contact svg {
+        color:#ffc400;
+    }
+
+    .content {
+        margin:auto 0;
+        padding:5vh 3.2%;
+        width:48%;
+        animation:enter .8s ease both;
+    }
+
+    .eyebrow {
+        color:#ffc400;
+        font-size:clamp(12px,1.3vw,21px);
+        font-weight:800;
+        font-style:italic;
+        display:flex;
+        align-items:center;
+        gap:12px;
+    }
+
+    .slashes {
+        display:inline-flex;
+        gap:4px;
+        transform:skew(-25deg);
+    }
+
+    .slashes i {
+        width:12px;
+        height:22px;
+        background:#ffc400;
+    }
+
+    h1 {
+        font-size:clamp(36px,3.65vw,72px);
+        font-weight:900;
+        font-style:italic;
+        line-height:1.04;
+        letter-spacing:-.045em;
+        margin:18px 0;
+        text-transform:uppercase;
+    }
+
+    .red {
+        height:8px;
+        width:135px;
+        background:#ed1827;
+        transform:skew(-25deg);
+        margin:22px 0 30px;
+    }
+
+    p {
+        font-size:clamp(16px,1.35vw,23px);
+        line-height:1.45;
+        color:#e4e4e4;
+        max-width:580px;
+    }
+
+    .actions {
+        display:flex;
+        gap:18px;
+        flex-wrap:wrap;
+        margin-top:32px;
+    }
+
+    .action {
+        border:1px solid #ddd;
+        background:transparent;
+        color:white;
+        padding:17px 25px;
+        border-radius:7px;
+        transform:skew(-14deg);
+        font-weight:700;
+        transition:.2s;
+    }
+
+    .action span {
+        display:flex;
+        align-items:center;
+        gap:10px;
+        transform:skew(14deg);
+    }
+
+    .primary {
+        background:#ffc400;
+        border-color:#ffc400;
+        color:#080b0d;
+    }
+
+    .action:hover,.contact:hover {
+        filter:brightness(1.15);
+        box-shadow:0 0 20px #ffc40044;
+    }
+
+    .features {
+        display:flex;
+        align-items:center;
+        gap:0;
+        padding:24px 3.2% 36px;
+        position:relative;
+        max-width:100%;
+    }
+
+    .feature {
+        display:flex;
+        align-items:center;
+        gap:14px;
+        padding:0 24px;
+        border-right:1px solid #aaa;
+        font-size:clamp(13px,1.1vw,18px);
+        line-height:1.3;
+    }
+
+    .feature:first-child {
+        padding-left:0;
+    }
+
+    .feature:last-child {
+        border:0;
+    }
+
+    .feature svg {
+        width:44px;
+        height:44px;
+        color:#ffc400;
+        flex-shrink:0;
+    }
+
+    .finish {
+        height:45px;
+        margin:0 0 4vh;
+        display:flex;
+        align-items:center;
+        gap:14px;
+    }
+
+    .finish:before {
+        content:'';
+        height:2px;
+        background:#ffc400;
+        flex:1;
+    }
+
+    .checkered {
+        width:135px;
+        height:48px;
+        transform:skew(-28deg);
+        margin-right:12px;
+        background:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/48px 48px;
+    }
+
+    .note {
+        position:absolute;
+        bottom:5px;
+        left:3.2%;
+        font-size:9px;
+        color:rgba(255,255,255,.30);
+        letter-spacing:.08em;
+    }
+
+    .menu {
+        display:none;
+    }
+
+    svg {
+        width:20px;
+        height:20px;
+        vertical-align:middle;
+        fill:none;
+        stroke:currentColor;
+        stroke-width:1.8;
+        stroke-linecap:round;
+        stroke-linejoin:round;
+    }
+
+    dialog {
+        background:#15191d;
+        color:white;
+        border:1px solid #555;
+        border-radius:12px;
+        padding:28px;
+        max-width:90vw;
+        width:480px;
+    }
+
+    dialog::backdrop {
+        background:#000b;
+    }
+
+    dialog button {
+        background:#ffc400;
+        border:0;
+        padding:10px 20px;
+        border-radius:4px;
+    }
+
+    @keyframes enter {
+        from {
+            opacity:0;
+            transform:translateY(18px);
+        }
+
+        to {
+            opacity:1;
+            transform:translateY(0);
+        }
+
+    }
+
+    @media(max-width:1000px) {
+        header {
+            flex-wrap:wrap;
+        }
+
+        nav {
+            display:none;
+            width:100%;
+            order:3;
+            flex-wrap:wrap;
+        }
+
+        nav.open {
+            display:flex;
+        }
+
+        .menu {
+            display:block;
+            background:none;
+            color:white;
+            border:1px solid #777;
+            border-radius:4px;
+            padding:9px;
+        }
+
+        .contact {
+            margin-left:auto;
+        }
+
+        .content {
+            width:58%;
+        }
+
+        .feature {
+            padding:0 12px;
+        }
+
+    }
+
+    @media(max-width:650px) {
+        header {
+            padding:14px 5%;
+            gap:10px;
+        }
+
+        .logo {
+            width:185px;
+        }
+
+        .contact {
+            display:none;
+        }
+
+        .menu {
+            margin-left:auto;
+        }
+
+        .photo {
+            inset:75px 0 auto;
+            height:43vh;
+            background-position:center;
+        }
+
+        .hero:before {
+            background:linear-gradient(0deg,#080b0d 0%,#080b0d 49%,transparent 76%),linear-gradient(180deg,#080b0d 0%,transparent 25%);
+        }
+
+        .content {
+            width:100%;
+            padding:35vh 6% 24px;
+            margin:0;
+        }
+
+        h1 {
+            font-size:clamp(32px,8vw,48px);
+        }
+
+        .actions {
+            gap:12px;
+            margin-top:22px;
+        }
+
+        .action {
+            padding:13px 16px;
+            font-size:13px;
+        }
+
+        .features {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+            padding:20px 6%;
+        }
+
+        .feature,.feature:first-child {
+            padding:0;
+            border:0;
+        }
+
+        .feature svg {
+            width:32px;
+            height:32px;
+        }
+
+        .finish {
+            margin-bottom:24px;
+        }
+
+        .checkered {
+            width:80px;
+            height:32px;
+            background-size:32px 32px;
+        }
+
+        .red {
+            margin:15px 0 20px;
+        }
+
+    }
+</style>
+</head>
+<body>
+<main class="hero">
+<div class="photo" role="img" aria-label="Carro de competição azul e dourado número 18">
+</div>
+<header>
+<img class="logo" src="assets/logo.png" alt="Big Power Competições">
+<button class="menu" aria-expanded="false" aria-label="Abrir menu">☰</button>
+<nav aria-label="Menu principal">
+<button data-section="Início">Início</button>
+<button data-section="História">História</button>
+<button data-section="Preparação">Preparação</button>
+<button data-section="Projetos">Projetos</button>
+<button data-section="Competições">Competições</button>
+<button data-section="Contato">Contato</button>
+</nav>
+<button class="contact" data-section="Contato"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-12 7l-4 1 1-4a8 8 0 1 1 15-4Z"/><path d="m9 8 1 3-1 1 3 3 1-1 3 1"/></svg> Fale Conosco</button>
+</header>
+<section class="content">
+<div class="eyebrow"><span class="slashes"><i></i><i></i><i></i></span> PREPARAÇÃO AUTOMOTIVA DE COMPETIÇÃO</div><h1>A performance<br> começa muito<br> antes da largada.</h1>
+<div class="red">
+</div><p>Desenvolvimento, preparação e acerto de veículos de competição. Experiência construída nas pistas.</p>
+<div class="actions">
+<button class="action primary" data-section="Projetos"><span>⚑ &nbsp; Conheça nossos projetos</span>
+</button>
+<button class="action" data-section="História"><span>▶ &nbsp; Nossa história</span>
+</button>
+</div>
+</section>
+<div class="features">
+<div class="feature"><svg viewBox="0 0 48 48"><path d="M8 16h7l5-5h13v5h7v7h5v13h-5v-5h-4l-5 7H16l-5-6H8zM3 18v15M3 25h5M19 6h14M26 6v5M21 18l-4 8h8l-3 8"/></svg><span>Preparação<br>de Motores</span>
+</div>
+<div class="feature"><svg viewBox="0 0 48 48"><g transform="rotate(42 24 24)"><rect x="19" y="5" width="10" height="7" rx="2"/><rect x="19" y="36" width="10" height="7" rx="2"/><path d="M24 12v24M16 14h16l-16 5 16 5-16 5 16 5H16"/></g></svg><span>Acerto de<br>Suspensão</span>
+</div>
+<div class="feature"><svg viewBox="0 0 48 48"><path d="M8 43 20 5M19 8c10-5 15 8 24 3l-6 20c-10 5-15-8-24-3"/><path d="m25 7-6 20m15-16-6 20M16 17c10-5 15 8 24 3"/></svg><span>Desenvolvimento<br>de Projetos</span>
+</div>
+<div class="feature"><svg viewBox="0 0 48 48"><path d="M14 6h20v14a10 10 0 0 1-20 0zM14 10H5v6a10 10 0 0 0 10 10M34 10h9v6a10 10 0 0 1-10 10M24 30v10M14 42h20M18 40h12"/></svg><span>Suporte em<br>Competições</span>
+</div>
+</div>
+<div class="finish">
+<div class="checkered">
+</div>
+</div>
+<div class="note">PROPOSTA VISUAL · TRENDLOCAL SEO</div>
+</main>
+<dialog><h2></h2><p>Esta seção faz parte da proposta de desenvolvimento do site oficial da Big Power Competições.</p>
+<button>Voltar</button>
+</dialog>
+<script>
+const d = document.querySelector('dialog');
+
+document.querySelectorAll('[data-section]').forEach(b => {
+    b.onclick = () => {
+        if (b.dataset.section === 'Início') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+        d.querySelector('h2').textContent = b.dataset.section;
+        d.showModal();
+    };
+});
+
+d.querySelector('button').onclick = () => d.close();
+
+const m = document.querySelector('.menu');
+m.onclick = () => {
+    const open = document.querySelector('nav').classList.toggle('open');
+    m.setAttribute('aria-expanded', open);
+};
+</script>
+</body>
+</html>
